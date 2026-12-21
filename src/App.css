@@ -1,0 +1,12 @@
+#root{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+canvas {
+    display: block;
+    border: 2px solid white;
+    background: black;
+}
