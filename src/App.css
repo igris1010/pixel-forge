@@ -1,6 +1,6 @@
 #root{
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
@@ -10,3 +10,11 @@ canvas {
     border: 2px solid white;
     background: black;
 }
+
+.colorBox{
+    height: 30px;
+    width: 30px;
+    border-radius: 20%;
+    /* box-shadow: ; */
+}
+

@@ -1,0 +1,22 @@
+.colorBox{
+    width: 30px;
+    height: 30px;
+}
+
+#colorPalette {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 8px;
+    border-radius: 15px;
+    padding: 8px;
+}
+
+
+.colorButton{
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    border: 0px;
+}
+

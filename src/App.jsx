@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useEffect, useRef } from 'react'
+import ColorPicker from './components/ColorPicker/colorpicker.jsx'
 import './App.css'
 
 
@@ -7,7 +8,6 @@ const pixelWidth = 20;
 const pixelHeight = 20;
 const canvasWidth = 400;
 const canvasHeight = 300;
-let pickedColor = {r:0,g:8,b:255};
 
 
 function getMouseCoordinates(e){
@@ -31,9 +31,7 @@ function relatedToCoordinates(e){
     };
 }
 
-useEffect(() => {
-    renderCanvas(canvasRef.current, canvasArray);
-}, [canvasArray]);
+
 function getPixelCoordinates(e){
     const coord = relatedToCoordinates(e);
     const x = Math.floor(coord.x/pixelWidth);
@@ -43,12 +41,20 @@ function getPixelCoordinates(e){
 
 
 
+
+
+
+
+
+
+// APP
 function App() {
     const canvasRef = useRef(null);
+    const [pickedColor, setColor] = useState({r: 0, g:0, b:0});
     const [canvasArray, setCanvasArray] = useState(
         Array.from({length: canvasHeight/pixelHeight}, () => 
             Array.from({length: canvasWidth/pixelWidth}, () => (
-                {
+               {
                     r:255,
                     g:255,
                     b:255
@@ -84,9 +90,6 @@ function App() {
         setCanvasArray(newArr);
     }
 
-    function handleMouseDown(e){
-
-    }
 
     useEffect(() => {
         renderCanvas();
@@ -101,6 +104,7 @@ function App() {
                 onPointerDown={(e) => handleClick(e)}
             >
             </canvas>
+            <ColorPicker colorPicker={pickedColor} setColor={setColor}/>
         </>
     )
 }
